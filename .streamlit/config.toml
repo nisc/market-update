@@ -1,0 +1,15 @@
+[theme]
+# Primary color for interactive elements (slider, buttons, etc.)
+primaryColor = "#00D9FF"
+
+# Background color for the main content area
+backgroundColor = "#0E1117"
+
+# Background color for sidebar (balanced contrast)
+secondaryBackgroundColor = "#2D333B"
+
+# Text color
+textColor = "#e2e8f0"
+
+# Font
+font = "sans serif"

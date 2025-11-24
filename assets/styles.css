@@ -1,0 +1,407 @@
+.main {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0E1117 50%, #1a1d29 100%);
+    background-attachment: fixed;
+}
+
+.stMarkdown {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Sticky header container with glassmorphism */
+div[data-testid="stVerticalBlock"]:has(.sticky-header-marker) {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 999;
+    background: rgba(14, 17, 23, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 0.75rem 2rem 0.75rem;
+    margin: 0.5rem 0 1.25rem 0;
+    border: 1px solid rgba(0, 217, 255, 0.2);
+    border-top: 1px solid rgba(0, 217, 255, 0.3);
+    box-shadow: 0 10px 28px rgba(3, 5, 10, 0.75);
+    border-radius: 14px;
+}
+
+/* Prevent double-boxing: Ensure the main container doesn't inherit the sticky styles */
+.block-container>div[data-testid="stVerticalBlock"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Reduce main block top padding to fit header better */
+.block-container {
+    padding-top: 2rem !important;
+    padding-left: 3rem !important;
+    padding-right: 3rem !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Hide the marker itself */
+.sticky-header-marker {
+    display: none;
+}
+
+/* Reduce spacing between button and slider in sticky header */
+div[data-testid="stVerticalBlock"]:has(.sticky-header-marker) .stSlider {
+    margin-top: -0.5rem;
+    margin-bottom: -0.5rem;
+}
+
+/* Modern h1 styling */
+h1 {
+    background: linear-gradient(135deg, #00D9FF 0%, #00A8CC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+    letter-spacing: -0.5px;
+}
+
+/* Fix text selection for gradient text */
+h1::selection {
+    -webkit-text-fill-color: #ffffff !important;
+    background: rgba(0, 217, 255, 0.3);
+}
+
+h2 {
+    color: #FFA500;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(255, 165, 0, 0.3);
+    padding-bottom: 0.5rem;
+}
+
+h3 {
+    color: #FFA500;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Subheader styling (Market Update title) */
+.market-update-title {
+    background: linear-gradient(135deg, #00D9FF 0%, #00A8CC 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-size: 2rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.25rem !important;
+    margin-top: 0 !important;
+    line-height: 1.2 !important;
+    padding-bottom: 0.1em !important;
+}
+
+.market-update-title::selection {
+    -webkit-text-fill-color: #ffffff !important;
+    background: rgba(0, 217, 255, 0.3);
+}
+
+
+
+/* Modern button styling - softer cyan */
+div.stButton>button {
+    background: linear-gradient(135deg, #4FB8D8 0%, #3A8CA8 100%) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 0.5rem 1.5rem !important;
+    font-weight: 700 !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 8px rgba(79, 184, 216, 0.25) !important;
+}
+
+div.stButton>button:hover {
+    box-shadow: 0 4px 14px rgba(79, 184, 216, 0.4) !important;
+    background: linear-gradient(135deg, #5AC3E3 0%, #4399BB 100%) !important;
+}
+
+div.stButton>button p {
+    color: #ffffff !important;
+}
+
+button[data-testid="baseButton-secondary"]:active {
+    transform: translateY(0) !important;
+}
+
+/* Ticker badges with modern styling */
+.ticker {
+    background: linear-gradient(135deg, #1E3A8A 0%, #1e40af 100%);
+    color: #60A5FA;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-weight: 700;
+    font-size: 0.85em;
+    box-shadow: 0 2px 4px rgba(30, 58, 138, 0.3);
+    transition: all 0.2s ease;
+}
+
+.ticker:hover {
+    transform: scale(1.05);
+    box-shadow: 0 3px 8px rgba(96, 165, 250, 0.4);
+}
+
+.inferred-ticker {
+    background: linear-gradient(135deg, #374151 0%, #4b5563 100%);
+    color: #9CA3AF;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: 'Monaco', 'Menlo', monospace;
+    font-weight: 600;
+    font-size: 0.85em;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Topic cards with elevation */
+.topic-card {
+    background: linear-gradient(135deg, #222730 0%, #2a2f38 100%);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s ease;
+    width: 100%;
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.topic-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    border-color: rgba(0, 217, 255, 0.4);
+}
+
+.topic-summary {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    margin-top: 0.75rem;
+    line-height: 1.6;
+    font-weight: 400;
+}
+
+.topic-details {
+    margin-top: 1rem;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+    transition: none;
+}
+
+.topic-details[open] {
+    border: none;
+    box-shadow: none;
+}
+
+.topic-details summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: #60A5FA;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0.5rem 0;
+    border: none;
+    background: transparent;
+    font-size: 0.75rem;
+    transition: color 0.2s ease;
+}
+
+.topic-details summary:hover {
+    color: #93C5FD;
+}
+
+.topic-details summary::-webkit-details-marker {
+    display: none;
+}
+
+.topic-details-label {
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.topic-details-label::after {
+    content: "▾";
+    margin-left: 8px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+
+.topic-details[open] .topic-details-label::after {
+    content: "▴";
+}
+
+.topic-bullets {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin: 0.75rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.topic-bullets li {
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.topic-implications {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #f4f4f5;
+    /* font-size removed to match rest of box */
+}
+
+/* Market overview box with premium gradient */
+.market-overview {
+    background: linear-gradient(135deg, #1e293b 0%, #151e2b 100%);
+    /* Lighter background */
+    border-left: 4px solid #00D9FF;
+    padding: 1.25rem 1.75rem;
+    border-radius: 12px;
+    margin: 1rem 0 1.5rem;
+    font-size: 1.05rem;
+    color: #e2e8f0;
+    box-shadow: 0 4px 16px rgba(0, 217, 255, 0.1);
+    line-height: 1.7;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Ensure Streamlit columns have breathing room without visible boxes */
+div[data-testid="column"]>div[data-testid="stVerticalBlock"] {
+    padding: 0 0.5rem;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Reference links with smooth transitions */
+.ref-link {
+    color: #60A5FA;
+    text-decoration: none;
+    font-size: 0.85em;
+    font-weight: 600;
+    margin-left: 4px;
+    opacity: 0.7;
+    transition: all 0.2s ease;
+    padding: 2px 4px;
+    border-radius: 3px;
+}
+
+.ref-link:hover {
+    opacity: 1;
+    background-color: rgba(96, 165, 250, 0.1);
+    text-decoration: underline;
+}
+
+/* Sentiment badges with modern design */
+.sentiment-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 0.75em;
+    font-weight: 700;
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.sentiment-bullish {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+}
+
+.sentiment-bearish {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: #ffffff;
+}
+
+.sentiment-neutral {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+    color: #ffffff;
+}
+
+/* Smaller API usage text */
+.stSidebar .stMetric label {
+    font-size: 0.75rem !important;
+}
+
+.stSidebar .stMetric [data-testid="stMetricValue"] {
+    font-size: 1rem !important;
+}
+
+/* Sidebar improvements */
+/* .stSidebar background handled by config.toml for better theme integration */
+
+
+/* Ensure sidebar toggle is visible */
+[data-testid="stSidebarCollapsedControl"] {
+    z-index: 99999 !important;
+    color: #00D9FF !important;
+    /* Make it cyan to match theme */
+}
+
+/* Expander styling */
+div[data-testid="stExpander"] {
+    background-color: rgba(26, 29, 36, 0.5);
+    border: 1px solid rgba(255, 165, 0, 0.15);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+/* Caption text */
+.stCaption {
+    color: #94a3b8 !important;
+    font-size: 0.85rem !important;
+}
+
+/* Selectbox styling for better visibility */
+div[data-baseweb="select"] {
+    margin-bottom: 1rem;
+}
+
+.stSelectbox {
+    margin-bottom: 1rem;
+}
+
+/* Enhanced selectbox visibility */
+div[data-baseweb="select"]>div {
+    background-color: rgba(28, 31, 38, 0.8) !important;
+    border: 1px solid rgba(0, 217, 255, 0.3) !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+}
+
+div[data-baseweb="select"]>div:hover {
+    border-color: rgba(0, 217, 255, 0.6) !important;
+    box-shadow: 0 0 8px rgba(0, 217, 255, 0.2) !important;
+}
+
+/* Slider styling - minimal overrides to allow theme to work */
+.stSlider {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+}

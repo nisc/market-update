@@ -1,0 +1,7 @@
+beautifulsoup4
+lxml
+openai
+python-dotenv
+requests
+streamlit
+watchdog
